@@ -1,44 +1,57 @@
-# Afet İletişim Planlayıcısı
+# Afet Sonrası Baz İstasyonu Onarım Ekibi Görev Planlama
 
-Bu küçük Streamlit prototipi, afet sonrasında hizmet dışı kalan temsili baz
-istasyonlarını önceliklendirir ve teknik ekipler için bir görev sırası oluşturur.
+Afet sonrasında hizmet dışı kalan baz istasyonlarına sınırlı sayıdaki teknik ekibin hangi sırayla
+gönderileceğine karar veren, harita destekli karar destek prototipi.
 
-## Özellikler
+🔗 https://afet-iletisim.streamlit.app/
 
-- Afet şiddeti, ekip sayısı ve yol kapanma oranı seçimi
-- Nüfus, kritik tesis, hasar, alternatif kapsama ve ulaşılabilirlik temelli skor
-- Dört basit müdahale yönteminin karşılaştırılması
-- Ekip görevlendirme tablosu ve İstanbul haritası
-- Nüfus ağırlıklı kesinti, kritik tesis geri dönüşü ve iş yükü KPI'ları
-- Sonucun CSV olarak indirilmesi
-- Kendi CSV verisini yükleme ve değerleri ekranda düzenleme
+![Uygulama arayüzü](docs/screenshot.png)
 
-## Bilgisayarda çalıştırma
+## Problem
 
-Python 3.10 veya daha yeni bir sürümle proje klasöründe:
+Yaygın müdahale biçimi "en yakın arızaya git" veya "bildirim sırasına göre git" şeklinde. Bu
+yaklaşımlar istasyonun kaç kişiye hizmet verdiğini, hastaneye yakınlığını veya komşu istasyondan
+kısmi kapsama alıp almadığını hesaba katmıyor. Uygulama bu ölçütleri aynı karar yapısında
+değerlendiriyor.
+
+## Yöntem
+
+1. **Öncelik puanı** — nüfus, kritik tesise yakınlık ve alternatif kapsamanın yokluğu ortak ölçeğe
+   taşınıp ağırlıklı toplanır
+2. **Ekiplere dağıtım** — coğrafi yakınlığa göre, iş yükü dengesi gözetilerek
+3. **Sıralama** — ekip içinde *öncelik ÷ onarım süresi* azalan (WSPT kuralının uyarlaması),
+   ardından rota içi yerel iyileştirme
+
+Göstergeler: nüfus ağırlıklı kesinti süresi · kritik tesis geri dönüşü · 8 saatte geri dönen nüfus ·
+planın bitişi · ekip yük farkı.
+
+## Kullanım
+
+Sol panelden afet senaryosu, ekip sayısı, yol kapanma oranı ve planlama yöntemi seçilir. CSV
+yüklenmezse İstanbul için temsili veri kullanılır.
+
+<!-- app.py'daki gerçek sütun adlarıyla değiştir -->
+CSV sütunları: `istasyon`, `ilce`, `enlem`, `boylam`, `nufus`, `hasar`, `onarim_dk`, `kritik_km`,
+`alt_kapsama`
 
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Komut çalışınca tarayıcıda genellikle `http://localhost:8501` açılır.
+## Varsayımlar
 
-## İnternette yayınlama
+- Seyahat süreleri kuş uçuşu mesafe ve sabit ortalama hızla hesaplanır; gerçek yol ağı kullanılmaz
+- Yol kapanması, etkilenen istasyonlara varışın katsayıyla cezalandırılması şeklinde modellenir
+- Onarım süreleri deterministik; belirsizlik senaryo seçimiyle ele alınır
+- Plan statik çözülür, sezgisel yöntem kesin en iyiyi garanti etmez
 
-Dosyaları bir GitHub deposuna yükleyip Streamlit Community Cloud üzerinde
-`app.py` dosyasını giriş noktası seçmek yeterlidir. Kaggle'dan bulunan uygun bir
-CSV veri seti de uygulamadaki dosya yükleme alanından kullanılabilir; sütun
-adlarının örnek veriyle aynı olması gerekir.
+Gerçek veriye geçiş için: OpenCellID (konum), TÜİK (nüfus), OpenStreetMap (kritik tesis, yol ağı).
 
-## Gerekli CSV sütunları
+## Proje
 
-`station_id`, `district`, `latitude`, `longitude`, `population`,
-`critical_facilities`, `damage_level`, `repair_hours`,
-`alternative_coverage_pct`, `travel_time_min`, `road_risk`, `report_order`
-
-## Akademik kapsam notu
-
-Bu sürüm bir ders/proje demosudur. Şeffaf bir ağırlıklı skor ve liste çizelgeleme
-sezgiseli kullanır. Araştırmada geliştirilecek nihai karma tamsayılı doğrusal
-programlama modelinin yerine geçmez.
+TÜBİTAK 2209-A kapsamında hazırlanan *Afet Sonrasında Haberleşme Altyapısının Yeniden Devreye
+Alınması için Onarım Ekibi Görev Planlama Modeli* önerisinin prototipidir.
+TOBB ETÜ, Endüstri Mühendisliği.
+**Kaynaklar:** Cavdaroglu vd. (2013), *Ann. Oper. Res.* 203, 279–294 · Dimez vd. (2026),
+*Symmetry* 18(5), 781 · Matracia vd. (2022), *IEEE OJ-COMS* 3, 1177–1205.
