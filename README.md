@@ -3,7 +3,7 @@
 Afet sonrasında hizmet dışı kalan baz istasyonlarına sınırlı sayıdaki teknik ekibin hangi sırayla
 gönderileceğine karar veren, harita destekli karar destek prototipi.
 
-🔗 https://afet-iletisim.streamlit.app/
+🔗 [https://afet-iletisim.streamlit.app/](https://afet-ekip-planlama.streamlit.app/)
 
 ## Problem
 
