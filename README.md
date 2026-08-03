@@ -5,8 +5,6 @@ gönderileceğine karar veren, harita destekli karar destek prototipi.
 
 🔗 https://afet-iletisim.streamlit.app/
 
-![Uygulama arayüzü](docs/screenshot.png)
-
 ## Problem
 
 Yaygın müdahale biçimi "en yakın arızaya git" veya "bildirim sırasına göre git" şeklinde. Bu
