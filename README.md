@@ -28,15 +28,6 @@ planın bitişi · ekip yük farkı.
 Sol panelden afet senaryosu, ekip sayısı, yol kapanma oranı ve planlama yöntemi seçilir. CSV
 yüklenmezse İstanbul için temsili veri kullanılır.
 
-<!-- app.py'daki gerçek sütun adlarıyla değiştir -->
-CSV sütunları: `istasyon`, `ilce`, `enlem`, `boylam`, `nufus`, `hasar`, `onarim_dk`, `kritik_km`,
-`alt_kapsama`
-
-```bash
-pip install -r requirements.txt
-streamlit run app.py
-```
-
 ## Varsayımlar
 
 - Seyahat süreleri kuş uçuşu mesafe ve sabit ortalama hızla hesaplanır; gerçek yol ağı kullanılmaz
