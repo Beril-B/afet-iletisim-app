@@ -42,5 +42,6 @@ Gerçek veriye geçiş için: OpenCellID (konum), TÜİK (nüfus), OpenStreetMap
 TÜBİTAK 2209-A kapsamında hazırlanan *Afet Sonrasında Haberleşme Altyapısının Yeniden Devreye
 Alınması için Onarım Ekibi Görev Planlama Modeli* önerisinin prototipidir.
 TOBB ETÜ, Endüstri Mühendisliği.
+
 **Kaynaklar:** Cavdaroglu vd. (2013), *Ann. Oper. Res.* 203, 279–294 · Dimez vd. (2026),
 *Symmetry* 18(5), 781 · Matracia vd. (2022), *IEEE OJ-COMS* 3, 1177–1205.
